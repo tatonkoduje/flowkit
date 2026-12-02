@@ -28,7 +28,7 @@ def render(timeline: Timeline, placed: TimelineLayout, theme: Theme) -> str:
     out.append(
         '<linearGradient id="tlbg" x1="0" y1="0" x2="1" y2="1">'
         '<stop offset="0" stop-color="%s"/><stop offset="1" stop-color="%s"/>'
-        '</linearGradient>' % (theme.background_from, theme.background_to)
+        '</linearGradient>' % (t.background_from, t.background_to)
     )
     out.append(
         '<rect width="%d" height="%d" fill="url(#tlbg)"/>'
@@ -115,14 +115,15 @@ def _items(out: list[str], timeline: Timeline, placed: TimelineLayout, theme: Th
             'fill="%s" fill-opacity="%s" stroke="%s" stroke-width="1"%s/>'
             % (pi.x, pi.y, pi.w, pi.h, BAR_RADIUS, fill, opacity, stroke, dash)
         )
-        _item_label(out, pi, t)
+        _item_label(out, pi, t, placed.width)
 
 
-def _item_label(out: list[str], pi: PlacedItem, t) -> None:
+def _item_label(out: list[str], pi: PlacedItem, t, canvas_width: int) -> None:
     item = pi.item
     text = item.label
     # Estimate width (charWidth ~ 7.6 for the label font); place inside if it fits.
     est = len(text) * 7.6 + 16
+    label_width = len(text) * 7.6
     if est <= pi.w:
         out.append(
             '<text x="%.1f" y="%.1f" text-anchor="middle" font-size="12.5" '
@@ -130,16 +131,25 @@ def _item_label(out: list[str], pi: PlacedItem, t) -> None:
             % (pi.x + pi.w / 2, pi.y + pi.h / 2 + 4.5, t.bar_text, esc(text))
         )
         note_x = pi.x + pi.w + 8
-    else:
+    elif pi.x + pi.w + 8 + label_width + (len(item.note) * 6.3 + 8 if item.note else 0) <= canvas_width - 16:
         out.append(
             '<text x="%.1f" y="%.1f" font-size="12.5" font-weight="600" fill="%s">%s</text>'
             % (pi.x + pi.w + 8, pi.y + pi.h / 2 + 4.5, t.row_label, esc(text))
         )
-        note_x = pi.x + pi.w + 8 + len(text) * 7.6 + 8
+        note_x = pi.x + pi.w + 8 + label_width + 8
+    else:
+        out.append(
+            '<text x="%.1f" y="%.1f" text-anchor="end" font-size="12.5" '
+            'font-weight="600" fill="%s">%s</text>'
+            % (pi.x - 8, pi.y + pi.h / 2 + 4.5, t.row_label, esc(text))
+        )
+        note_x = pi.x - 8 - label_width - 8
     if item.note:
         out.append(
-            '<text x="%.1f" y="%.1f" font-size="11" fill="%s">%s</text>'
-            % (note_x, pi.y + pi.h / 2 + 4.0, t.note_text, esc(item.note))
+            '<text x="%.1f" y="%.1f"%s font-size="11" fill="%s">%s</text>'
+            % (note_x, pi.y + pi.h / 2 + 4.0,
+               ' text-anchor="end"' if pi.x + pi.w + 8 + label_width > canvas_width - 16 else "",
+               t.note_text, esc(item.note))
         )
 
 

@@ -149,9 +149,10 @@ Output: [`docs/img/kitchen-sink.svg`](img/kitchen-sink.svg)_
 
 ## 0012 — Timeline (Gantt)
 
-**`timeline.fl`** — a delivery timeline: coloured phase rows, a start marker,
-weekly gridlines, a month axis, half-height single-day bars, milestone diamonds
-and `done`/`active`/`planned` states.
+**`timeline.fl`** — a complete Cassandra migration plan from 21 May to
+31 October 2026. Nine phase lanes, a start marker, weekly gridlines, month
+labels, milestone diamonds and clear status colors keep the full schedule easy
+to scan.
 
 ![timeline](img/timeline.png)
 

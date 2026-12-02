@@ -19,13 +19,16 @@ from ..themes import Theme
 GUTTER = 190.0  # left column holding section titles
 TITLE_BLOCK = 120.0  # top title/subtitle area
 AXIS_BLOCK = 54.0  # bottom axis labels
-SECTION_PAD_TOP = 14.0
-SECTION_PAD_BOTTOM = 14.0
-ROW_H = 30.0
+SECTION_PAD_TOP = 0.0
+SECTION_PAD_BOTTOM = 0.0
+ROW_H = 28.0
 ROW_GAP = 8.0
 BAR_MIN_W = 6.0  # a single-day bar still gets a visible width
+BAR_H = 23.0
+SINGLE_DAY_BAR_H = 17.0
 WEEK_PX = 46.0  # target pixels per week (drives the plot width)
 MARGIN = 70.0  # right margin after the plot
+PLOT_FOOTER = 24.0  # breathing room for weekly labels below the final phase
 
 
 @dataclass(frozen=True)
@@ -136,7 +139,7 @@ def layout(timeline: Timeline, theme: Theme) -> TimelineLayout:
     plot_x0 = GUTTER
     plot_x1 = GUTTER + plot_width
     plot_y0 = TITLE_BLOCK
-    plot_y1 = plot_y0 + _plot_height(timeline)
+    plot_y1 = plot_y0 + _plot_height(timeline) + PLOT_FOOTER
 
     def x_of(d: date) -> float:
         return plot_x0 + (d - dom_lo).days / total_days * plot_width
@@ -172,7 +175,7 @@ def layout(timeline: Timeline, theme: Theme) -> TimelineLayout:
         else:
             w = max(BAR_MIN_W, x1 - x0)
             single_day = item.end == item.start
-            h = ROW_H * 0.5 if single_day else ROW_H * 0.7
+            h = SINGLE_DAY_BAR_H if single_day else BAR_H
             items.append(PlacedItem(item, x0, row_y + (ROW_H - h) / 2, w, h, idx))
 
     axis_ticks = _ticks(timeline.axis, dom_lo, hi, x_of)

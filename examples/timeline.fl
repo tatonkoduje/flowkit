@@ -1,40 +1,49 @@
-# FlowLite — timeline (Gantt) showcase (change 0012)
+# Cassandra migration — complete delivery timeline
 # compile: PYTHONPATH=src python3 -m flowlite examples/timeline.fl -o docs/img/timeline.svg --png
-#
-# A `timeline` turns the source into a Gantt chart instead of a graph:
-#   range      from … to …
-#   sections   rows with a colour
-#   bar        start -> end, with state / note
-#   milestone  a single instant (diamond)
-#   axis / grid / marker
 
-title "Delivery timeline" "phases, POCs and milestones"
+theme midnight
 
-timeline "Cassandra migration" from 2026-05-21 to 2026-10-31 week=72
+timeline "Cassandra Migration" "Delivery timeline · 21 May — 31 October 2026" from 2026-05-21 to 2026-10-31 week=76
 axis month grid week
-marker 2026-05-21 "Start 21 May 2026"
+marker 2026-05-21 "START · 21 MAY"
 
-section "Discovery"     color=slate
-section "Phase 0 — ADR"  color=blue
-section "Epic"          color=slate
-section "Phase 1"       color=teal
-section "Phase 2"       color=green
+section "Discovery" color=slate
+section "Phase 0 · ADR & POCs" color=blue
+section "Epic" color=#8B7CF6
+section "Phase 1 · Foundations" color=teal
+section "Phase 2 · Migration" color=green
+section "Phase 3 · Observation" color=amber
+section "Phase 4 · Delivery" color=blue
+section "Phase 5 · Hardening" color=slate
+section "Phase 6 · Completion" color=#8B7CF6
 
 bar "Idea / task created" 2026-05-21 -> 2026-05-21 section="Discovery" note="NTPSBK17-809"
-bar "Research"            2026-05-29 -> 2026-06-11 section="Discovery"
+bar "Research" 2026-05-29 -> 2026-06-11 section="Discovery"
 milestone "Research resolved" 2026-07-21 section="Discovery"
-bar "DevOps research"     2026-08-05 -> 2026-08-08 section="Discovery" state=done
+bar "DevOps research" 2026-08-05 -> 2026-08-08 section="Discovery"
 
-bar "Preparing ADR"       2026-06-07 -> 2026-07-29 section="Phase 0 — ADR" state=done
-bar "POC — ZDM"           2026-07-06 -> 2026-07-14 section="Phase 0 — ADR" state=done
-bar "POC — Spark"         2026-06-15 -> 2026-06-17 section="Phase 0 — ADR" state=done
-bar "POC — snapshot"      2026-08-06 -> 2026-08-07 section="Phase 0 — ADR" state=done
+bar "Preparing ADR" 2026-06-07 -> 2026-07-29 section="Phase 0 · ADR & POCs" state=done
+bar "POC · Apache Spark" 2026-06-15 -> 2026-06-17 section="Phase 0 · ADR & POCs" state=done
+bar "POC · ZDM" 2026-07-06 -> 2026-07-14 section="Phase 0 · ADR & POCs" state=done
+bar "POC · Akka pruning & schema" 2026-07-15 -> 2026-07-21 section="Phase 0 · ADR & POCs" state=done
+bar "POC · Migration script (PySpark)" 2026-07-22 -> 2026-07-28 section="Phase 0 · ADR & POCs" state=done
+bar "POC · Snapshot" 2026-08-06 -> 2026-08-07 section="Phase 0 · ADR & POCs" state=done
 
-milestone "Epic created"  2026-07-21 section="Epic" note="NTPSBK18-145"
+milestone "Epic created" 2026-07-21 section="Epic" note="NTPSBK18-145"
 
-bar "Setup Medusa"        2026-09-30 -> 2026-10-15 section="Phase 1" state=active
-bar "Dashboards"          2026-10-07 -> 2026-10-15 section="Phase 1" state=active
-bar "Cassandra Reaper"    2026-10-07 -> 2026-10-15 section="Phase 1" state=active
+bar "[devops] ZDM, Spark & Cassandra" 2026-09-15 -> 2026-09-17 section="Phase 1 · Foundations" state=active
+bar "[offer] Review" 2026-09-17 -> 2026-09-18 section="Phase 1 · Foundations" state=active
+bar "[devops] Setup Medusa · suspended" 2026-09-30 -> 2026-10-03 section="Phase 1 · Foundations" state=active color=#F87168
 
-bar "Migration script"    2026-09-21 -> 2026-09-22 section="Phase 2" state=planned
-bar "Connect proxy"       2026-10-06 -> 2026-10-07 section="Phase 2" state=planned
+bar "[offer] Migration script" 2026-09-21 -> 2026-09-22 section="Phase 2 · Migration"
+bar "[offer] Migration script review" 2026-09-29 -> 2026-09-30 section="Phase 2 · Migration"
+bar "[offer] Connect Sportevent to proxy" 2026-10-06 -> 2026-10-07 section="Phase 2 · Migration"
+bar "[devops] Prepare dashboard" 2026-10-07 -> 2026-10-14 section="Phase 2 · Migration"
+bar "[devops] Cassandra Reaper" 2026-09-24 -> 2026-10-01 section="Phase 2 · Migration"
+bar "[devops] Expose Spark UI" 2026-10-14 -> 2026-10-21 section="Phase 2 · Migration"
+
+bar "[offer] Observation" 2026-10-19 -> 2026-10-27 section="Phase 3 · Observation" color=#6FD98A
+bar "[offer] Create migration script" 2026-10-12 -> 2026-10-15 section="Phase 4 · Delivery"
+bar "[devops] Run new schema wrote in cqlsh script (in progress)" 2026-10-25 -> 2026-10-27 section="Phase 2 · Migration" state=active
+bar "[devops] Prepare migration settings (in progress)" 2026-10-25 -> 2026-10-28 section="Phase 4 · Delivery" state=active color=#9A8236
+bar "[devops] Run migration (warning) (in progress)" 2026-10-25 -> 2026-10-31 section="Phase 4 · Delivery" state=active color=#9A8236
