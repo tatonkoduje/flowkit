@@ -21,6 +21,7 @@
     "default":  ["#64748B", "#475569"]
   },
   "timeline": {
+    "background": { "from": "#1D2125", "to": "#1D2125" },
     "rowBand": "#242B33",
     "rowBandAlt": "#1F262E",
     "rowLabel": "#C7D2DD",

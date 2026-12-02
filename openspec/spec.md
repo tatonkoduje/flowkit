@@ -320,6 +320,10 @@ A theme SHALL define canvas background, title/subtitle colors, edge and
 edge-label colors, a palette for every supported `kind`, and the design tokens
 (paddings, gaps, radii, shadow, font stack).
 
+Timeline themes MAY override the canvas background with `timeline.background`
+(`from` and `to` colors); when omitted, the timeline SHALL use the theme's main
+canvas background.
+
 ### Requirement: Unknown theme fails clearly
 Selecting an unknown theme SHALL fail with a message naming the unknown theme.
 

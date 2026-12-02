@@ -23,6 +23,8 @@ class ThemeError(Exception):
 class TimelineTheme:
     """Colours for the timeline (Gantt) renderer."""
 
+    background_from: str
+    background_to: str
     row_band: str
     row_band_alt: str
     row_label: str
@@ -100,7 +102,10 @@ def _load_timeline(data: dict) -> TimelineTheme:
     block = data.get("timeline", {})
     merged = {**DEFAULT_TIMELINE, **block}
     palette = {**DEFAULT_TIMELINE["palette"], **block.get("palette", {})}
+    background = block.get("background", data["background"])
     return TimelineTheme(
+        background_from=background["from"],
+        background_to=background["to"],
         row_band=merged["rowBand"],
         row_band_alt=merged["rowBandAlt"],
         row_label=merged["rowLabel"],

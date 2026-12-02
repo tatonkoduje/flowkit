@@ -355,7 +355,9 @@ bar "Setup Medusa"      2026-09-30 -> 2026-10-15 section="Phase 1" state=active
 - A `bar`/`section`/`axis`/`marker` before any `timeline` warns and is ignored.
 - An unknown `section=` warns; `end < start` warns and the dates are swapped.
 - An unknown `axis`/`grid`/`state` value warns and falls back to the default.
-- Colours come from the theme's `timeline` block (see `themes/*.json`).
+- Colours come from the theme's `timeline` block (see `themes/*.json`). Its
+  optional `background.from` and `background.to` set the timeline canvas; when
+  omitted, the diagram theme's background is used.
 
 ---
 

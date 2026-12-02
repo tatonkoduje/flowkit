@@ -23,6 +23,13 @@ Read first: [`README.md`](README.md) → [`docs/RECOMMENDATIONS.md`](docs/RECOMM
    behavior; changing them is breaking.
 5. **Always XML-escape** user text before writing SVG.
 
+## Inspiration sources
+
+- [D2](https://d2lang.com/) — a source of inspiration for future diagram
+  language and visualization ideas, including themes, layout engines,
+  containers, imports and reusable styling. Borrow ideas selectively while
+  keeping FlowLite's minimal, deterministic and dependency-free principles.
+
 ## Layout
 
 | Path | Purpose |
